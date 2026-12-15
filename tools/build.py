@@ -374,6 +374,8 @@ def build_arabic(source: str, page_for_head: PageParser) -> str:
             raw = set_attr(raw, "placeholder", attrs["data-ph-ar"])
         if "data-aria-ar" in attrs:
             raw = set_attr(raw, "aria-label", attrs["data-aria-ar"])
+        if "data-alt-ar" in attrs:
+            raw = set_attr(raw, "alt", attrs["data-alt-ar"])
         for name in ("href", "src"):
             if name in attrs and to_arabic_url(attrs[name]) != attrs[name]:
                 raw = set_attr(raw, name, to_arabic_url(attrs[name]))
@@ -490,7 +492,7 @@ def main() -> int:
     index_path = ROOT / "index.html"
     source = index_path.read_text(encoding="utf-8")
     # Stamp the stylesheet and script with a content hash so browsers never show a new page with an old cached file.
-    source = re.sub(r'(assets/(?:css/style\.css|js/main\.js))(?:\?v=[0-9a-f]+)?"',
+    source = re.sub(r'(assets/(?:css/style\.css|js/(?:main|latest)\.js))(?:\?v=[0-9a-f]+)?"',
                     lambda m: f'{service_pages.asset_version(m.group(1))}"', source)
 
     page = PageParser(source)

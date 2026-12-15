@@ -89,27 +89,6 @@
   const watchVideos = (root) => { if (!still) root.querySelectorAll('.wall-video[data-video]').forEach((el) => vio.observe(el)); };
   watchVideos(document);
 
-  // Portfolio "Latest work": a click swaps the thumbnail for the YouTube player, with sound.
-  // Without JavaScript the card is a plain link to the video on YouTube.
-  document.querySelectorAll('.latest-media[data-video]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      e.preventDefault();
-      const id = link.dataset.video;
-      const box = document.createElement('div');
-      box.className = 'latest-media';
-      box.style.cssText = link.style.cssText;
-      const frame = document.createElement('iframe');
-      frame.title = link.getAttribute('aria-label') || '';
-      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-      frame.allowFullscreen = true;
-      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
-      box.appendChild(frame);
-      link.replaceWith(box);
-      frame.focus();
-    });
-  });
-
   // Portfolio: the "Looking for ...?" line cycles through the fields we work in.
   const word = document.getElementById('looking-word');
   if (!word || still) return;

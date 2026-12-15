@@ -5,6 +5,7 @@
     "thumb": "/assets/latest/Jl8lwe9tf08.webp",
     "w": 1280,
     "h": 640,
+    "focus": "100% 50%",
     "title": {
       "en": "Perma-Pipe × Welspun partnership film",
       "ar": "فيلم شراكة Perma-Pipe و Welspun"
@@ -16,6 +17,56 @@
     "desc": {
       "en": "An event film for the Perma-Pipe and Welspun partnership in Jordan: voiceover, 3D sequences of the pipe-coating line and AI-generated visuals.",
       "ar": "فيلم فعالية لشراكة Perma-Pipe و Welspun في الأردن: تعليق صوتي، ومشاهد 3D لخط طلاء الأنابيب، ولقطات مولّدة بالذكاء الاصطناعي."
+    }
+  },
+  {
+    "date": "2026-11",
+    "id": "dalma-mall-eid-al-etihad-55",
+    "w": 3,
+    "h": 2,
+    "images": [
+      {
+        "src": "/assets/latest/dalma-55-render.webp",
+        "alt": {
+          "en": "3D visualisation of the 55 sculpture at Dalma Mall",
+          "ar": "تصوّر ثلاثي الأبعاد لمجسّم 55 في دلما مول"
+        }
+      },
+      {
+        "src": "/assets/latest/dalma-corner-render.webp",
+        "alt": {
+          "en": "3D visualisation of the Arabic calligraphy corner",
+          "ar": "تصوّر ثلاثي الأبعاد لركن الخط العربي"
+        }
+      },
+      {
+        "src": "/assets/latest/dalma-55-artwork.webp",
+        "fit": true,
+        "alt": {
+          "en": "Front artwork of the 55 sculpture",
+          "ar": "الأرت ورك الأمامي لمجسّم 55"
+        }
+      },
+      {
+        "src": "/assets/latest/dalma-corner-artwork.webp",
+        "fit": true,
+        "alt": {
+          "en": "Backdrop artwork of the Arabic calligraphy corner",
+          "ar": "أرت ورك خلفية ركن الخط العربي"
+        }
+      }
+    ],
+    "title": {
+      "en": "Land & Sea: Eid Al Etihad 55 at Dalma Mall",
+      "ar": "البرّ والبحر: عيد الاتحاد الـ55 في دلما مول"
+    },
+    "tag": {
+      "en": "Event artwork",
+      "ar": "أرت ورك فعاليات"
+    },
+    "desc": {
+      "en": "The artwork for a 55 sculpture and an Arabic calligraphy corner at Dalma Mall: the coast and the dhow on one side, the desert, the camel and the palm on the other.",
+      "ar": "تصميم الأرت ورك لمجسّم 55 وخلفية ركن الخط العربي في دلما مول: الساحل والداو من جهة، والصحراء والجمل والنخلة من جهة أخرى."
     }
   }
 ]
