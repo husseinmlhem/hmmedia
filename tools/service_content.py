@@ -973,6 +973,11 @@ WORK = {
         "design_alt": "H.M Media design work, sample {n}",
         "video_label": "Video sample {n}",
         "source": "Portfolio page",
+        "latest_h": ("Latest", "work."),
+        "latest_sub": "Newest first, with the month it was made.",
+        "new": "New",
+        "play": "Play the video: {title}",
+        "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     },
     "ar": {
         "nav": "أعمالنا",
@@ -991,5 +996,10 @@ WORK = {
         "design_alt": "من أعمال التصميم لدى H.M Media، نموذج {n}",
         "video_label": "نموذج فيديو {n}",
         "source": "صفحة أعمالنا",
+        "latest_h": ("أحدث", "الأعمال."),
+        "latest_sub": "من الأحدث إلى الأقدم، مع شهر التنفيذ.",
+        "new": "جديد",
+        "play": "تشغيل الفيديو: {title}",
+        "months": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
     },
 }

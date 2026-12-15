@@ -1133,6 +1133,56 @@ WALL_ROW_HEIGHT = 240
 WALL_VIDEOS = 3  # one auto-playing video card per row
 
 
+def latest_section(ctx: dict, lang: str) -> tuple[str, str, list[dict]]:
+    """The dated "Latest work" list on /work/ (newest first), from tools/latest_work.json.
+    Returns (hero badge, section, VideoObject nodes); all empty when the list is empty."""
+    w = sc.WORK[lang]
+    works = sorted(ctx["latest"], key=lambda item: item["date"], reverse=True)
+    if not works:
+        return "", "", []
+
+    def month(date: str) -> str:
+        year, mon = date.split("-")[:2]
+        return f"{w['months'][int(mon) - 1]} {year}"
+
+    items, nodes = [], []
+    for i, item in enumerate(works):
+        vid, title = item["youtube"], item["title"][lang]
+        new = f'<span class="latest-new">{esc(w["new"])}</span>' if i == 0 else ""
+        items.append(
+            f'<article class="latest-item{" latest-item--lead" if i == 0 else ""}">'
+            f'<a class="latest-media" href="https://youtu.be/{vid}" data-video="{vid}" target="_blank" rel="noopener" '
+            f'style="--ratio:{item["w"]}/{item["h"]}" aria-label="{qa(w["play"].format(title=title))}">'
+            f'<img src="{item["thumb"]}" width="{item["w"]}" height="{item["h"]}" loading="lazy" alt="">'
+            f'<span class="latest-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></a>'
+            f'<div class="latest-body">'
+            f'<p class="latest-meta">{new}<span class="latest-tag">{esc(item["tag"][lang])}</span> <time datetime="{item["date"]}">{esc(month(item["date"]))}</time></p>'
+            f'<h3 class="latest-title">{esc(title)}</h3>'
+            f'<p class="latest-desc">{esc(item["desc"][lang])}</p>'
+            f'</div></article>'
+        )
+        nodes.append({
+            "@type": "VideoObject", "@id": f"https://youtu.be/{vid}#video", "name": title, "description": item["desc"][lang],
+            "thumbnailUrl": ctx["SITE"] + item["thumb"], "uploadDate": f'{item["date"]}T12:00:00+04:00',
+            "embedUrl": f"https://www.youtube.com/embed/{vid}", "url": f"https://youtu.be/{vid}",
+            "inLanguage": lang, "creator": {"@id": ctx["ORG_ID"]},
+        })
+    lead = works[0]["title"][lang]
+    badge = (f'<a class="badge folio-new" href="#latest"><span class="badge-tag">{esc(w["new"])}</span> '
+             f'<span>{esc(lead)}</span> <span class="arr" aria-hidden="true">↓</span></a>')
+    h_a, h_b = w["latest_h"]
+    section = f"""<section class="section latest" id="latest" aria-labelledby="latest-h">
+  <div class="container">
+    <div class="home-head">
+      <h2 class="h2" id="latest-h">{esc(h_a)} <span class="grad">{esc(h_b)}</span></h2>
+      <p class="latest-sub">{esc(w['latest_sub'])}</p>
+    </div>
+    <div class="latest-list">{''.join(items)}</div>
+  </div>
+</section>"""
+    return badge, section, nodes
+
+
 def render_work(ctx: dict, lang: str, pages: list[dict]) -> str:
     ui = sc.UI[lang]
     w = sc.WORK[lang]
@@ -1178,16 +1228,22 @@ def render_work(ctx: dict, lang: str, pages: list[dict]) -> str:
         f'<li><a href="{qa(wa_link(ctx, w["wa_field"].format(field=field)))}" target="_blank" rel="noopener">{esc(field)}</a></li>'
         for field in fields
     ) + f'<li class="fields-more">{esc(w["more_fields"])}</li>'
+    latest_badge, latest_html, latest_nodes = latest_section(ctx, lang)
+    collection = {"@type": "CollectionPage", "@id": f"{url}#webpage", "url": url, "name": w["title"], "description": w["description"], "inLanguage": lang,
+                  "isPartOf": {"@id": ctx["WEBSITE_ID"]}, "about": {"@id": ctx["ORG_ID"]}, "breadcrumb": {"@id": f"{url}#breadcrumb"}}
+    if latest_nodes:
+        collection["hasPart"] = [{"@id": node["@id"]} for node in latest_nodes]
     graph = [
         {"@type": ["Organization", "ProfessionalService"], "@id": ctx["ORG_ID"], "name": ctx["BRAND"], "url": SITE + "/"},
-        {"@type": "CollectionPage", "@id": f"{url}#webpage", "url": url, "name": w["title"], "description": w["description"], "inLanguage": lang,
-         "isPartOf": {"@id": ctx["WEBSITE_ID"]}, "about": {"@id": ctx["ORG_ID"]}, "breadcrumb": {"@id": f"{url}#breadcrumb"}},
+        collection,
         breadcrumb_node(ctx, lang, url, w["label"]),
+        *latest_nodes,
     ]
     head = head_common(ctx, lang, title=w["title"], description=w["description"], en_path="/work/", ar_path="/ar/work/", graph=graph)
     main = f"""<main id="top">
 <section class="svc-hero folio">
   <div class="container folio-copy">
+    {latest_badge}
     <h1 class="folio-h1">{esc(h1_a)} <span class="grad">{esc(h1_b)}</span></h1>
     <p class="svc-intro">{esc(w['intro'])}</p>
     <a class="btn btn-ghost btn-sm folio-pdf" href="{PROFILE_PDF}" download="{PROFILE_PDF_NAME}"><span>{esc(ui['profile_pdf'])}</span> <span class="arr" aria-hidden="true">↓</span></a>
@@ -1206,6 +1262,7 @@ def render_work(ctx: dict, lang: str, pages: list[dict]) -> str:
     <ul class="fields-track">{field_links}</ul>
   </nav>
 </section>
+{latest_html}
 </main>"""
     return page_shell(ctx, lang, head, "work", main, pages)
 

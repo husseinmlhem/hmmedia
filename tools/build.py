@@ -510,6 +510,7 @@ def main() -> int:
         "EMAIL": EMAIL,
         "PHONE_DISPLAY": PHONE_DISPLAY,
         "designs": json.loads((ROOT / "tools" / "work_designs.json").read_text(encoding="utf-8")),
+        "latest": json.loads((ROOT / "tools" / "latest_work.json").read_text(encoding="utf-8")),
         "videos": [line.split("v=")[1].strip() for line in (ROOT / "portfolio-videos.txt").read_text(encoding="utf-8").splitlines() if "v=" in line],
         "SOCIAL_LINKS": [("Instagram", SAME_AS[0]), ("Facebook", SAME_AS[1])],
         "FOUNDER": FOUNDER,
