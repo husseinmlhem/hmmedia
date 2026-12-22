@@ -1,0 +1,218 @@
+{
+ "/": {
+  "hash": "bd1f2649adc13db9",
+  "date": "2026-12-22"
+ },
+ "/about/": {
+  "hash": "cfa6f7e68d95aa6a",
+  "date": "2026-12-22"
+ },
+ "/ar/": {
+  "hash": "ce03fd4f6aad669c",
+  "date": "2026-12-22"
+ },
+ "/ar/about/": {
+  "hash": "188f1cb2c08bef25",
+  "date": "2026-12-22"
+ },
+ "/ar/one/": {
+  "hash": "1f7940b7ce79b2a3",
+  "date": "2026-12-22"
+ },
+ "/ar/one/assets/": {
+  "hash": "9ecdb0a2c8c69c60",
+  "date": "2026-12-22"
+ },
+ "/ar/one/attendance/": {
+  "hash": "6bdb18351e1fa4f7",
+  "date": "2026-12-22"
+ },
+ "/ar/one/facility/": {
+  "hash": "cfca737a294346ab",
+  "date": "2026-12-22"
+ },
+ "/ar/one/finance/": {
+  "hash": "0e9715c6249ed0ee",
+  "date": "2026-12-22"
+ },
+ "/ar/one/hr/": {
+  "hash": "d089c8316104bc6a",
+  "date": "2026-12-22"
+ },
+ "/ar/one/inventory/": {
+  "hash": "943658d5d456f5f2",
+  "date": "2026-12-22"
+ },
+ "/ar/one/maintenance/": {
+  "hash": "51aa200d0fc18ea4",
+  "date": "2026-12-22"
+ },
+ "/ar/one/payroll/": {
+  "hash": "dc268678775ff24e",
+  "date": "2026-12-22"
+ },
+ "/ar/one/platform/": {
+  "hash": "78275e2ca4994a33",
+  "date": "2026-12-22"
+ },
+ "/ar/one/procurement/": {
+  "hash": "ed5f96ce2096a44d",
+  "date": "2026-12-22"
+ },
+ "/ar/one/retail/": {
+  "hash": "4495ae2f3d7da337",
+  "date": "2026-12-22"
+ },
+ "/ar/prices/": {
+  "hash": "5abfa4a53e702d55",
+  "date": "2026-12-22"
+ },
+ "/ar/services/ai-apps-smart-websites/": {
+  "hash": "36bbde69e71a546c",
+  "date": "2026-12-22"
+ },
+ "/ar/services/ai-automation/": {
+  "hash": "9ea6f705fae3f785",
+  "date": "2026-12-22"
+ },
+ "/ar/services/ai-chatbots-whatsapp-agents/": {
+  "hash": "8bc8522a4426457a",
+  "date": "2026-12-22"
+ },
+ "/ar/services/ai-product-visuals/": {
+  "hash": "6fca0dc053bfb5b9",
+  "date": "2026-12-22"
+ },
+ "/ar/services/ai-video-ads/": {
+  "hash": "9bcb54ce7a4555c6",
+  "date": "2026-12-22"
+ },
+ "/ar/services/cgi-3d-product-ads/": {
+  "hash": "0b3a6b795c4b6c0c",
+  "date": "2026-12-22"
+ },
+ "/ar/services/design/": {
+  "hash": "be93455ca5b26403",
+  "date": "2026-12-22"
+ },
+ "/ar/services/exhibition-stand-artwork/": {
+  "hash": "0cbed486467ad467",
+  "date": "2026-12-22"
+ },
+ "/ar/services/marketing-and-growth/": {
+  "hash": "8108857a61df4929",
+  "date": "2026-12-22"
+ },
+ "/ar/services/video-and-motion/": {
+  "hash": "1f32f62815cdf18a",
+  "date": "2026-12-22"
+ },
+ "/ar/services/web-and-ecommerce/": {
+  "hash": "2c895759b7e88924",
+  "date": "2026-12-22"
+ },
+ "/ar/work/": {
+  "hash": "c7d9f2eb9ea3e3ea",
+  "date": "2026-12-22"
+ },
+ "/one/": {
+  "hash": "4affacf660ed08f0",
+  "date": "2026-12-22"
+ },
+ "/one/assets/": {
+  "hash": "a38e71effaef2347",
+  "date": "2026-12-22"
+ },
+ "/one/attendance/": {
+  "hash": "ecaf8e8363b96194",
+  "date": "2026-12-22"
+ },
+ "/one/facility/": {
+  "hash": "e169a681dd7600e3",
+  "date": "2026-12-22"
+ },
+ "/one/finance/": {
+  "hash": "8eed0cd54a53920b",
+  "date": "2026-12-22"
+ },
+ "/one/hr/": {
+  "hash": "aa81858a54f41537",
+  "date": "2026-12-22"
+ },
+ "/one/inventory/": {
+  "hash": "4deeb0c11305fbed",
+  "date": "2026-12-22"
+ },
+ "/one/maintenance/": {
+  "hash": "06375003d5118877",
+  "date": "2026-12-22"
+ },
+ "/one/payroll/": {
+  "hash": "a0881f3575528a93",
+  "date": "2026-12-22"
+ },
+ "/one/platform/": {
+  "hash": "76b60592bcdbe676",
+  "date": "2026-12-22"
+ },
+ "/one/procurement/": {
+  "hash": "950e136717210724",
+  "date": "2026-12-22"
+ },
+ "/one/retail/": {
+  "hash": "a3da745187a2c72c",
+  "date": "2026-12-22"
+ },
+ "/prices/": {
+  "hash": "a1a5a381c6103448",
+  "date": "2026-12-22"
+ },
+ "/services/ai-apps-smart-websites/": {
+  "hash": "cd52ed9cdb2368af",
+  "date": "2026-12-22"
+ },
+ "/services/ai-automation/": {
+  "hash": "88fe530f6fe6465e",
+  "date": "2026-12-22"
+ },
+ "/services/ai-chatbots-whatsapp-agents/": {
+  "hash": "9182669797a3aed3",
+  "date": "2026-12-22"
+ },
+ "/services/ai-product-visuals/": {
+  "hash": "1aadcf4460657a73",
+  "date": "2026-12-22"
+ },
+ "/services/ai-video-ads/": {
+  "hash": "9a21730b5ea620c3",
+  "date": "2026-12-22"
+ },
+ "/services/cgi-3d-product-ads/": {
+  "hash": "0224489a00e79d70",
+  "date": "2026-12-22"
+ },
+ "/services/design/": {
+  "hash": "d136d1aac5bf4f8d",
+  "date": "2026-12-22"
+ },
+ "/services/exhibition-stand-artwork/": {
+  "hash": "dc11a5dd476eff6a",
+  "date": "2026-12-22"
+ },
+ "/services/marketing-and-growth/": {
+  "hash": "82e238bd2142d00a",
+  "date": "2026-12-22"
+ },
+ "/services/video-and-motion/": {
+  "hash": "882685e7d79204df",
+  "date": "2026-12-22"
+ },
+ "/services/web-and-ecommerce/": {
+  "hash": "d8aa30837606b594",
+  "date": "2026-12-22"
+ },
+ "/work/": {
+  "hash": "05088ba90fca4e76",
+  "date": "2026-12-22"
+ }
+}

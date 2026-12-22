@@ -14,8 +14,8 @@ AI_PAGES = [
         "slug": "ai-product-visuals",
         "match": "AI Product Visuals",
         "title": {
-            "en": "AI Product Photography & Visuals",
-            "ar": "صور ورسومات منتجات بالذكاء الاصطناعي",
+            "en": "AI Product Photography in Dubai & the UAE",
+            "ar": "تصوير منتجات بالذكاء الاصطناعي في دبي والإمارات",
         },
         "description": {
             "en": "AI product photos and campaign visuals without a photoshoot, from AED 499. H.M Media creates them for brands across the UAE, GCC and the Middle East.",
@@ -79,8 +79,8 @@ AI_PAGES = [
         "slug": "ai-video-ads",
         "match": "AI Video Ads & Avatars",
         "title": {
-            "en": "AI Video Ads & AI Avatars (Arabic & English)",
-            "ar": "إعلانات فيديو وأفاتار بالذكاء الاصطناعي (عربي وإنجليزي)",
+            "en": "AI Video Ads & Avatars in Dubai & Abu Dhabi",
+            "ar": "إعلانات فيديو بالذكاء الاصطناعي في دبي وأبوظبي",
         },
         "description": {
             "en": "AI video ads, presenters and UGC-style clips in Arabic or English, from AED 799. H.M Media produces them for brands across the UAE, GCC and the Middle East.",
@@ -142,8 +142,8 @@ AI_PAGES = [
         "slug": "cgi-3d-product-ads",
         "match": "CGI & 3D Product Ads",
         "title": {
-            "en": "CGI & 3D Product Ads and Animations",
-            "ar": "إعلانات منتجات CGI وثلاثية الأبعاد",
+            "en": "CGI & 3D Product Ads in Dubai & the UAE",
+            "ar": "إعلانات CGI وثلاثية الأبعاد في دبي والإمارات",
         },
         "description": {
             "en": "3D product animations and CGI scenes for ads, from AED 1,999. H.M Media creates them for brands across the UAE, GCC and the Middle East.",
@@ -198,8 +198,8 @@ AI_PAGES = [
         "slug": "ai-chatbots-whatsapp-agents",
         "match": "AI Chatbots & WhatsApp Agents",
         "title": {
-            "en": "AI Chatbots & WhatsApp Agents for Business",
-            "ar": "شات بوت ووكلاء واتساب بالذكاء الاصطناعي للأعمال",
+            "en": "AI Chatbots & WhatsApp Agents in the UAE",
+            "ar": "شات بوت واتساب بالذكاء الاصطناعي في الإمارات",
         },
         "description": {
             "en": "AI chatbots and WhatsApp agents that answer customers, capture leads and book appointments 24/7, from AED 1,499. Built by H.M Media for businesses in the UAE, GCC and the Middle East.",
@@ -261,8 +261,8 @@ AI_PAGES = [
         "slug": "ai-apps-smart-websites",
         "match": "AI Apps & Smart Websites",
         "title": {
-            "en": "Custom AI Apps & Smart Websites",
-            "ar": "تطبيقات ومواقع ذكية بالذكاء الاصطناعي حسب الطلب",
+            "en": "Custom AI Apps & Smart Websites in the UAE",
+            "ar": "تطبيقات ومواقع بالذكاء الاصطناعي في الإمارات",
         },
         "description": {
             "en": "Custom AI tools, web apps and websites with AI built in, from AED 3,999. H.M Media designs and builds them for businesses across the UAE, GCC and the Middle East.",
@@ -322,8 +322,8 @@ AI_PAGES = [
         "slug": "ai-automation",
         "match": "AI Automation",
         "title": {
-            "en": "AI Automation for Business Workflows",
-            "ar": "أتمتة بالذكاء الاصطناعي لسير العمل في شركتك",
+            "en": "AI Automation for Businesses in the UAE",
+            "ar": "أتمتة الأعمال بالذكاء الاصطناعي في الإمارات",
         },
         "description": {
             "en": "AI automation that connects your tools so leads, bookings and content run on autopilot, from AED 999. H.M Media serves businesses across the UAE, GCC and the Middle East.",
@@ -382,7 +382,10 @@ GROUP_PAGES = [
         "slug": "design",
         "match": "Design",
         "label": {"en": "Design", "ar": "تصميم"},
-        "title": {"en": "Design Services: Social, Logo, Presentation & Print", "ar": "خدمات التصميم: سوشيال وشعارات وعروض ومطبوعات"},
+        "title": {
+            "en": "Logo, Social Media & Print Design in the UAE",
+            "ar": "تصميم شعارات وسوشيال ميديا ومطبوعات في الإمارات",
+        },
         "description": {
             "en": "Social media designs, logo and brand look, presentations and company profiles, print and packaging designs, and exhibition stand artwork, from AED 199. H.M Media serves brands across the UAE, GCC and the Middle East.",
             "ar": "تصاميم سوشيال ميديا وشعار ومظهر للعلامة وعروض تقديمية وبروفايل شركة وتصاميم مطبوعات وتغليف وارت ورك ستاندات المعارض، تبدأ من 199 درهم. تخدم H.M Media العلامات التجارية في الإمارات والخليج والشرق الأوسط.",
@@ -399,7 +402,10 @@ GROUP_PAGES = [
         "slug": "video-and-motion",
         "match": "Video & Motion",
         "label": {"en": "Video & Motion", "ar": "فيديو وموشن"},
-        "title": {"en": "Video Production & Motion Graphics", "ar": "إنتاج فيديو وموشن جرافيك"},
+        "title": {
+            "en": "Video Production & Motion Graphics in the UAE",
+            "ar": "إنتاج فيديو وموشن جرافيك في الإمارات",
+        },
         "description": {
             "en": "Reels and short videos, explainer videos, logo animation, ad video scripts and photo and video shoot days, from AED 299. H.M Media serves brands across the UAE, GCC and the Middle East.",
             "ar": "ريلز وفيديوهات قصيرة وفيديوهات شرح وتحريك شعار وسيناريو إعلان وأيام تصوير فوتو وفيديو، تبدأ من 299 درهم. تخدم H.M Media العلامات التجارية في الإمارات والخليج والشرق الأوسط.",
@@ -416,7 +422,10 @@ GROUP_PAGES = [
         "slug": "marketing-and-growth",
         "match": "Marketing & Growth",
         "label": {"en": "Marketing & Growth", "ar": "تسويق ونمو"},
-        "title": {"en": "Social Media Management, Ads & Local SEO", "ar": "إدارة السوشيال ميديا والإعلانات والسيو المحلي"},
+        "title": {
+            "en": "Social Media Management & Ads in the UAE",
+            "ar": "إدارة سوشيال ميديا وإعلانات ممولة في الإمارات",
+        },
         "description": {
             "en": "Monthly social media management, sponsored ads, Google Business and local SEO, Arabic and English copywriting, and social media audits, from AED 299. H.M Media serves brands across the UAE, GCC and the Middle East.",
             "ar": "إدارة شهرية للسوشيال ميديا وإعلانات ممولة وملف نشاط جوجل وسيو محلي وكتابة محتوى بالعربية والإنجليزية وتدقيق للحسابات، تبدأ من 299 درهم. تخدم H.M Media العلامات التجارية في الإمارات والخليج والشرق الأوسط.",
@@ -433,7 +442,10 @@ GROUP_PAGES = [
         "slug": "web-and-ecommerce",
         "match": "Web & E-commerce",
         "label": {"en": "Web & E-commerce", "ar": "مواقع ومتاجر"},
-        "title": {"en": "Website, Landing Page & Online Store Setup", "ar": "تصميم المواقع وصفحات الهبوط وإعداد المتاجر الإلكترونية"},
+        "title": {
+            "en": "Website Design & Online Stores in the UAE",
+            "ar": "تصميم مواقع ومتاجر إلكترونية في الإمارات",
+        },
         "description": {
             "en": "Websites, landing pages and online store setup, from AED 2,999. H.M Media builds them for brands across the UAE, GCC and the Middle East.",
             "ar": "مواقع وصفحات هبوط وإعداد متاجر إلكترونية، تبدأ من 2,999 درهم. تبنيها H.M Media للعلامات التجارية في الإمارات والخليج والشرق الأوسط.",
@@ -458,8 +470,8 @@ AGENCY_PAGES = [
         "slug": "exhibition-stand-artwork",
         "match": "Exhibition Stand Artwork",
         "title": {
-            "en": "Exhibition Stand Artwork & Booth Graphics Design",
-            "ar": "تصميم ارت ورك ستاندات المعارض وجرافيك البوث",
+            "en": "Exhibition Stand Artwork in Dubai & the UAE",
+            "ar": "تصميم ارت ورك ستاندات المعارض في دبي والإمارات",
         },
         "description": {
             "en": "Exhibition stand artwork and booth graphics for trade shows and events in Dubai and the UAE: print-ready files for your stand builder, plus a stand mockup.",
@@ -561,7 +573,7 @@ AGENCY_PAGES = [
 ]
 
 # FAQ questions from the home page that every service page repeats (answers are read from index.html).
-SHARED_FAQ = ["Are your prices fixed?", "What do you need from me before starting?", "Do you work with clients outside the UAE?"]
+SHARED_FAQ = ["Do you work with businesses in Dubai, Abu Dhabi and the other emirates?", "Are your prices fixed?", "What do you need from me before starting?", "Do you work with clients outside the UAE?"]
 
 # --------------------------------------------------------------------------- interface strings
 UI = {
@@ -668,6 +680,31 @@ UI = {
         "page_word": "صفحة",
         "view_all": "كل الخدمات",
         "profile_pdf": "الملف التعريفي (PDF)",
+    },
+}
+
+# --------------------------------------------------------------------------- Prices page
+# The services and prices themselves are read from index.html.
+PRICES = {
+    "en": {
+        "nav": "Prices",
+        "title": "AI & Creative Agency Prices in the UAE (AED)",
+        "description": "Starting prices in AED for AI product photos, AI video ads, 3D ads, chatbots, websites, design, video and social media from H.M Media, for businesses in the UAE.",
+        "h1": ("Our prices", "in UAE dirhams."),
+        "intro": "Starting prices for every H.M Media service, in AED. They are approximate starting points: the final price depends on the scope, and you get an exact quote before any work starts.",
+        "service": "Service",
+        "source": "Prices page",
+        "faqs": ["Are your prices fixed?", "How many revisions are included?", "Can I request a one-time project instead of a monthly package?", "How fast can you deliver a project?", "Do you work with businesses in Dubai, Abu Dhabi and the other emirates?"],
+    },
+    "ar": {
+        "nav": "الأسعار",
+        "title": "أسعار خدمات الذكاء الاصطناعي والتصميم في الإمارات",
+        "description": "أسعار البداية بالدرهم لصور المنتجات وإعلانات الفيديو بالذكاء الاصطناعي والإعلانات ثلاثية الأبعاد والشات بوت والمواقع والتصميم والسوشيال ميديا لدى H.M Media في الإمارات.",
+        "h1": ("أسعارنا", "بالدرهم الإماراتي."),
+        "intro": "أسعار البداية لكل خدمات H.M Media بالدرهم الإماراتي. هي أسعار تقريبية: يعتمد السعر النهائي على نطاق العمل، وتحصل على عرض سعر دقيق قبل بدء أي عمل.",
+        "service": "الخدمة",
+        "source": "صفحة الأسعار",
+        "faqs": ["Are your prices fixed?", "How many revisions are included?", "Can I request a one-time project instead of a monthly package?", "How fast can you deliver a project?", "Do you work with businesses in Dubai, Abu Dhabi and the other emirates?"],
     },
 }
 

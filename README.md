@@ -16,6 +16,10 @@ Static site for [h-m.agency](https://h-m.agency/), served by GitHub Pages from `
   template is `tools/service_pages.py`. To add a page, add an entry to `tools/service_content.py` and rerun the build.
   Keep the copy to what the home page already says about the service.
 
+- **Prices page**: `prices/` and `ar/prices/` list every service with its price from `index.html`; the wording is `PRICES` in
+  `tools/service_content.py`.
+- `tools/lastmod.json` records when each page last changed, for `<lastmod>` in the sitemap. The build updates it; commit it.
+
 ## After changing any text, price, service or FAQ
 
 ```sh

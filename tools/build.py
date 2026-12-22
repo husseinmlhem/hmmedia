@@ -21,6 +21,8 @@ cannot drift from what visitors see. Standard library only; no dependencies.
 """
 from __future__ import annotations
 
+import datetime
+import hashlib
 import html
 import json
 import re
@@ -60,6 +62,7 @@ SAME_AS = [
 # Matches the Google Business Profile; keep these two in sync with that listing.
 ADDRESS = {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}
 AREA_SERVED = [
+    *({"@type": "City", "name": city} for city in ("Abu Dhabi", "Dubai", "Sharjah")),
     "United Arab Emirates", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain", "Oman",
     "Middle East", "Worldwide",
 ]
@@ -69,7 +72,7 @@ LANGS = {
         "path": "/",
         "dir": "ltr",
         "og_locale": "en_US",
-        "title": "H.M Media — AI Creative Studio | UAE, GCC & Middle East",
+        "title": "H.M Media | AI Creative Agency for Dubai, Abu Dhabi & UAE",
         "description": (
             "H.M Media is an AI creative studio for brands in the UAE, GCC and Middle East: "
             "AI product visuals, AI video ads, chatbots, apps, automation and agency services."
@@ -87,7 +90,7 @@ LANGS = {
         "path": "/ar/",
         "dir": "rtl",
         "og_locale": "ar_AE",
-        "title": "H.M Media — استوديو إبداعي بالذكاء الاصطناعي | الإمارات والخليج والشرق الأوسط",
+        "title": "H.M Media | وكالة إبداعية بالذكاء الاصطناعي في الإمارات",
         "description": (
             "H.M Media استوديو إبداعي بالذكاء الاصطناعي لعلامات الإمارات والخليج والشرق الأوسط: "
             "صور منتجات وإعلانات فيديو بالذكاء الاصطناعي، شات بوت، تطبيقات، أتمتة وخدمات وكالة."
@@ -220,7 +223,7 @@ def json_ld(lang: str, page: PageParser) -> str:
             "@type": ["Organization", "ProfessionalService"],
             "@id": ORG_ID,
             "name": BRAND,
-            "alternateName": ["HM Media", "H.M Media AI Creative Studio"],
+            "alternateName": ["HM Media", "H.M Media AI Creative Studio", "H.M Media UAE", "اتش ام ميديا"],
             "url": SITE + "/",
             "logo": f"{SITE}/assets/img/logo-512.png",
             "image": SITE + cfg["og_image"],
@@ -413,7 +416,7 @@ def llms_txt(page: PageParser, pages: list[dict]) -> str:
         f"> {cfg['description']}",
         "",
         f"{BRAND} is an AI creative studio and creative agency founded by {FOUNDER['name']} "
-        f"({FOUNDER['name_ar']}). It is based in the UAE and works with brands across the GCC, the "
+        f"({FOUNDER['name_ar']}). It is based in the UAE, takes projects from Abu Dhabi, Dubai, Sharjah and every emirate, and works with brands across the GCC, the "
         "Middle East and remotely worldwide, in Arabic and English. Prices below are starting "
         "points in UAE dirhams (AED); every project gets an exact quote before work starts.",
         "",
@@ -440,6 +443,7 @@ def llms_txt(page: PageParser, pages: list[dict]) -> str:
     for p in pages:
         lines.append(f"- [{p['title']['en']}]({SITE}/services/{p['slug']}/): {p['description']['en']}")
     lines += [f"- [About H.M Media]({SITE}/about/): Who we are, what we do, where we work and who founded the studio."]
+    lines += [f"- [Prices in the UAE]({SITE}/prices/): Starting prices in AED for every service."]
     lines += [f"- [Portfolio]({SITE}/work/): Designs, product visuals, videos and motion graphics; request the portfolio for your field."]
     one = service_pages.sc.ONE["en"]
     lines += ["", "## H.M One: business software", "", f"{one['intro']} Page: {SITE}/one/ (Arabic: {SITE}/ar/one/).", "", "Solutions available today:", ""]
@@ -460,14 +464,33 @@ def llms_txt(page: PageParser, pages: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def sitemap_xml(pages: list[dict]) -> str:
+LASTMOD_PATH = ROOT / "tools" / "lastmod.json"
+
+
+def update_lastmod(outputs: dict) -> dict:
+    """{url path: {"hash", "date"}}: the date moves only when the page itself changes, not when an asset version does."""
+    known = json.loads(LASTMOD_PATH.read_text(encoding="utf-8")) if LASTMOD_PATH.exists() else {}
+    today = datetime.date.today().isoformat()
+    result = {}
+    for file, text in outputs.items():
+        if file.name != "index.html":
+            continue
+        folder = file.parent.relative_to(ROOT).as_posix()
+        url_path = "/" if folder == "." else f"/{folder}/"
+        digest = hashlib.sha256(re.sub(r"\?v=[0-9a-f]+", "", text).encode("utf-8")).hexdigest()[:16]
+        old = known.get(url_path)
+        result[url_path] = old if old and old["hash"] == digest else {"hash": digest, "date": today}
+    return dict(sorted(result.items()))
+
+
+def sitemap_xml(pages: list[dict], lastmod: dict) -> str:
     def entry(en_path: str, ar_path: str, priority: str) -> str:
         alternates = "".join(
             f'\n    <xhtml:link rel="alternate" hreflang="{code}" href="{SITE}{path}"/>'
             for code, path in (("en", en_path), ("ar", ar_path), ("x-default", en_path))
         )
         return "".join(
-            f"\n  <url>\n    <loc>{SITE}{path}</loc>{alternates}\n    <changefreq>monthly</changefreq>\n    <priority>{priority}</priority>\n  </url>"
+            f"\n  <url>\n    <loc>{SITE}{path}</loc>\n    <lastmod>{lastmod[path]['date']}</lastmod>{alternates}\n    <changefreq>monthly</changefreq>\n    <priority>{priority}</priority>\n  </url>"
             for path in (en_path, ar_path)
         )
 
@@ -477,6 +500,7 @@ def sitemap_xml(pages: list[dict]) -> str:
     urls += entry("/one/", "/ar/one/", "0.9")
     for sol in service_pages.ONE_FEATURES:
         urls += entry(f"/one/{sol['slug']}/", f"/ar/one/{sol['slug']}/", "0.8")
+    urls += entry("/prices/", "/ar/prices/", "0.8")
     urls += entry("/work/", "/ar/work/", "0.7")
     urls += entry("/about/", "/ar/about/", "0.6")
     return (
@@ -532,9 +556,11 @@ def main() -> int:
         index_path: english,
         ROOT / "ar" / "index.html": build_arabic(english, page),
         ROOT / "llms.txt": llms_txt(page, pages),
-        ROOT / "sitemap.xml": sitemap_xml(pages),
         **{ROOT / rel: text for rel, text in service_outputs.items()},
     }
+    lastmod = update_lastmod(outputs)
+    outputs[LASTMOD_PATH] = json.dumps(lastmod, indent=1) + "\n"
+    outputs[ROOT / "sitemap.xml"] = sitemap_xml(pages, lastmod)
 
     stale = [path for path, text in outputs.items() if not path.exists() or path.read_text(encoding="utf-8") != text]
     if check:

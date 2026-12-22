@@ -108,9 +108,9 @@ def faq_list(ctx: dict, p: dict, lang: str) -> list[dict]:
     """Page-specific questions first, then the shared answers from the home page."""
     start = price_of(p, lang)
     if p["kind"] in SINGLE_KINDS:
-        cost_q = {"en": f"How much does {p['label']['en']} cost?", "ar": f"كم تبلغ تكلفة {p['label']['ar']}؟"}
+        cost_q = {"en": f"How much does {p['label']['en']} cost in the UAE?", "ar": f"كم تبلغ تكلفة {p['label']['ar']} في الإمارات؟"}
     else:
-        cost_q = {"en": f"How much do {p['label']['en']} services cost?", "ar": f"كم تبلغ تكلفة خدمات {p['label']['ar']}؟"}
+        cost_q = {"en": f"How much do {p['label']['en']} services cost in the UAE?", "ar": f"كم تبلغ تكلفة خدمات {p['label']['ar']} في الإمارات؟"}
     if "cost_answer" in p:
         cost_a = p["cost_answer"]
     else:
@@ -335,6 +335,7 @@ def footer_html(ctx: dict, lang: str, pages: list[dict]) -> str:
         <h3 class="footer-h">{esc(ui['footer_explore'])}</h3>
         <ul>
           <li><a href="{LANG_PREFIX[lang]}/work/">{esc(sc.WORK[lang]['nav'])}</a></li>
+          <li><a href="{LANG_PREFIX[lang]}/prices/">{esc(sc.PRICES[lang]['nav'])}</a></li>
           <li><a href="{LANG_PREFIX[lang]}/one/">H.M One</a></li>
           <li><a href="{LANG_PREFIX[lang]}/about/">{esc(sc.ABOUT[lang]['nav'])}</a></li>
           <li><a href="{home_path(lang, '#faq')}">{esc(ui['footer_faq'])}</a></li>
@@ -1344,6 +1345,80 @@ def render_work(ctx: dict, lang: str, pages: list[dict]) -> str:
     return page_shell(ctx, lang, head, "work", main, pages)
 
 
+def render_prices(ctx: dict, lang: str, pages: list[dict]) -> str:
+    """/prices/: every service with its starting price, grouped the way the home page groups them."""
+    ui, c = sc.UI[lang], sc.PRICES[lang]
+    SITE = ctx["SITE"]
+    url = f"{SITE}{LANG_PREFIX[lang]}/prices/"
+    groups: list[dict] = [{"h": ui["crumb_ai"], "rows": [(p["service"], path(lang, p["slug"])) for p in pages if p["kind"] == "ai"]}]
+    single = {p["service"]["title"]["en"]: path(lang, p["slug"]) for p in pages if p["kind"] == "service"}
+    for p in pages:
+        if p["kind"] == "group":
+            groups.append({"h": p["label"][lang], "rows": [(s, single.get(s["title"]["en"], path(lang, p["slug"]))) for s in p["items"]]})
+    offers, sections = [], []
+    for g in groups:
+        rows = []
+        for s, href in g["rows"]:
+            rows.append(f'<li><a class="svc-row" href="{href}"><span>{esc(s["title"][lang])}</span><span class="svc-row-price">{from_label(s, lang)}{esc(s["price"][lang])}</span></a></li>')
+            amount, unit = _PRICE_PARSER(s["price"]["en"])
+            offer = {"@type": "Offer", "url": SITE + href, "itemOffered": {"@type": "Service", "name": s["title"][lang], "provider": {"@id": ctx["ORG_ID"]}, "areaServed": ctx["AREA_SERVED"]}}
+            if amount is not None:
+                offer["priceSpecification"] = {"@type": "UnitPriceSpecification", "priceCurrency": "AED", "minPrice": amount, **({"unitCode": unit} if unit else {})}
+            offers.append(offer)
+        sections.append(f'<div class="card svc-col"><h2>{esc(g["h"])}</h2><ul class="svc-list">{"".join(rows)}</ul></div>')
+    faqs = [f for f in (find_faq(ctx, q) for q in c["faqs"]) if f]
+    faq_items = "".join(
+        f'<details class="faq-item"><summary><span>{esc(f["q"][lang])}</span><span class="faq-plus" aria-hidden="true"></span></summary><p class="faq-a">{esc(f["a"][lang])}</p></details>'
+        for f in faqs
+    )
+    title = f"{c['title']} | {ctx['BRAND']}"
+    graph = [
+        {"@type": ["Organization", "ProfessionalService"], "@id": ctx["ORG_ID"], "name": ctx["BRAND"], "url": SITE + "/"},
+        {"@type": "WebPage", "@id": f"{url}#webpage", "url": url, "name": title, "description": c["description"], "inLanguage": lang,
+         "isPartOf": {"@id": ctx["WEBSITE_ID"]}, "about": {"@id": ctx["ORG_ID"]}, "mainEntity": {"@id": f"{url}#prices"}, "breadcrumb": {"@id": f"{url}#breadcrumb"}},
+        {"@type": "OfferCatalog", "@id": f"{url}#prices", "name": c["title"], "itemListElement": offers},
+        {"@type": "BreadcrumbList", "@id": f"{url}#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": ctx["BRAND"], "item": SITE + home_path(lang)},
+            {"@type": "ListItem", "position": 2, "name": c["nav"], "item": url}]},
+        {"@type": "FAQPage", "@id": f"{url}#faq", "inLanguage": lang,
+         "mainEntity": [{"@type": "Question", "name": f["q"][lang], "acceptedAnswer": {"@type": "Answer", "text": f["a"][lang]}} for f in faqs]},
+    ]
+    head = head_common(ctx, lang, title=title, description=c["description"], en_path="/prices/", ar_path="/ar/prices/", graph=graph)
+    h1_a, h1_b = c["h1"]
+    faq_a, faq_b = ui["faq_h"]
+    main = f"""<main id="top">
+<section class="svc-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="{qa(ui['breadcrumb'])}">
+      <ol>
+        <li><a href="{home_path(lang)}">{ctx['BRAND']}</a></li>
+        <li aria-current="page">{esc(c['nav'])}</li>
+      </ol>
+    </nav>
+    <span class="eyebrow">{esc(c['nav'])}</span>
+    <h1 class="svc-h1">{esc(h1_a)} <span class="grad">{esc(h1_b)}</span></h1>
+    <p class="svc-intro">{esc(c['intro'])}</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container svc-cols">
+    {"".join(sections)}
+  </div>
+</section>
+
+<section class="section section--tight" id="faq">
+  <div class="container">
+    <h2 class="svc-h2">{esc(faq_a)} <span class="grad">{esc(faq_b)}</span></h2>
+    <div class="faq-list svc-faq">{faq_items}</div>
+  </div>
+</section>
+
+{talk_html(ctx, lang, c['source'])}
+</main>"""
+    return page_shell(ctx, lang, head, "prices", main, pages)
+
+
 def render_all(ctx: dict, parse_price) -> tuple[list[dict], dict]:
     """Returns (pages, {relative output path: html})."""
     global _PRICE_PARSER
@@ -1359,4 +1434,5 @@ def render_all(ctx: dict, parse_price) -> tuple[list[dict], dict]:
         for sol in ONE_FEATURES:
             outputs[f"{LANG_PREFIX[lang].strip('/')}/one/{sol['slug']}/index.html".lstrip("/")] = render_one_solution(ctx, lang, sol, pages)
         outputs[f"{LANG_PREFIX[lang].strip('/')}/work/index.html".lstrip("/")] = render_work(ctx, lang, pages)
+        outputs[f"{LANG_PREFIX[lang].strip('/')}/prices/index.html".lstrip("/")] = render_prices(ctx, lang, pages)
     return pages, outputs
