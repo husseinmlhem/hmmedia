@@ -164,7 +164,7 @@ def home_wall_block(ctx: dict) -> str:
     ])
 
 
-LATEST_HOME = 2  # newest items shown on the home page
+LATEST_HOME = 4  # newest items shown on the home page
 LATEST_MAX = 8   # items listed on /work/
 CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
 
@@ -230,7 +230,8 @@ def latest_card(item: dict, text: LatestText, new: bool, reveal: bool = False) -
             + text.el("time", "", month, f' datetime="{item["date"]}"') + "</p>"
             + text.el("h3", "latest-title", item["title"])
             + text.el("p", "latest-desc", item["desc"]) + "</div>")
-    return f'<article class="latest-item{" reveal" if reveal else ""}">{media}{body}</article>'
+    shape = " latest-item--portrait" if item["h"] > item["w"] else ""  # a vertical film sits beside its text
+    return f'<article class="latest-item{shape}{" reveal" if reveal else ""}">{media}{body}</article>'
 
 
 def latest_node(ctx: dict, item: dict, lang: str) -> dict:

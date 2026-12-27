@@ -919,10 +919,21 @@ a.latest-media:hover .latest-play { transform: scale(1.08); }
 .latest-desc { margin-top: 10px; color: var(--text-2); font-size: 15px; }
 .latest-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--accent-hi); }
 html[lang="ar"] .latest-title { letter-spacing: 0; line-height: 1.5; }
+.latest-item--portrait { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); } /* a 9:16 film: keep its shape, text beside it */
+.latest-item--portrait:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); }
+.latest-list--grid .latest-item--portrait { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); align-items: center; }
+.latest-list--grid .latest-item--portrait .latest-media { aspect-ratio: var(--ratio); }
 @media (max-width: 900px) {
   .latest-item { display: flex; flex-direction: column; align-items: stretch; }
   .latest-item .latest-media { order: 0; }
   .latest-list--grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) and (min-width: 601px) {
+  .latest-item.latest-item--portrait { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: center; }
+}
+@media (max-width: 600px) {
+  .latest-list--grid .latest-item--portrait { display: flex; }
+  .latest-item.latest-item--portrait a.latest-media { aspect-ratio: 1; } /* the cover; the player opens at full 9:16 */
 }
 @media (max-width: 600px) { .latest-play { width: 56px; height: 56px; } }
 @media (prefers-reduced-motion: reduce) { .latest-play { animation: none; } .latest-slides { scroll-behavior: auto; } }
