@@ -204,10 +204,11 @@ def latest_card(item: dict, text: LatestText, new: bool, reveal: bool = False) -
 
     year, mon = item["date"].split("-")[:2]
     month = both(lambda lang: f'{sc.WORK[lang]["months"][int(mon) - 1]} {year}')
-    ratio = f'--ratio:{item["w"]}/{item["h"]}' + (f';--focus:{item["focus"]}' if item.get("focus") else "")  # focus: object-position when cropped
+    focus = f' style="--focus:{item["focus"]}"' if item.get("focus") else ""  # object-position: every cover is cropped to 16:9
     if "youtube" in item:
         vid = item["youtube"]
-        media = (f'<a class="latest-media" href="https://youtu.be/{vid}" data-video="{vid}" target="_blank" rel="noopener" style="{ratio}"'
+        player = item.get("player", f'{item["w"]}/{item["h"]}')  # the film's own shape; a 9:16 film has a 16:9 cover of three of its frames
+        media = (f'<a class="latest-media" href="https://youtu.be/{vid}" data-video="{vid}" target="_blank" rel="noopener" data-ratio="{player}"{focus}'
                  + text.aria(both(lambda lang: sc.WORK[lang]["play"].format(title=item["title"][lang]))) + ">"
                  f'<img src="{item["thumb"]}" width="{item["w"]}" height="{item["h"]}" loading="lazy" alt="">'
                  '<span class="latest-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></a>')
@@ -217,7 +218,7 @@ def latest_card(item: dict, text: LatestText, new: bool, reveal: bool = False) -
             f'<img src="{image["src"]}"{" class=" + chr(34) + "fit" + chr(34) if image.get("fit") else ""} loading="lazy"' + text.alt(image["alt"]) + ">"
             for image in images
         )
-        media = (f'<div class="latest-media latest-gallery" style="{ratio}" role="group"' + text.aria(item["title"]) + ">"
+        media = (f'<div class="latest-media latest-gallery"{focus} role="group"' + text.aria(item["title"]) + ">"
                  f'<div class="latest-slides">{slides}</div>'
                  '<button class="latest-nav latest-prev" type="button" hidden' + text.aria(both(lambda lang: sc.WORK[lang]["prev"])) + ">"
                  + CHEVRON.format(d="M15 5l-7 7 7 7") + "</button>"
@@ -230,8 +231,7 @@ def latest_card(item: dict, text: LatestText, new: bool, reveal: bool = False) -
             + text.el("time", "", month, f' datetime="{item["date"]}"') + "</p>"
             + text.el("h3", "latest-title", item["title"])
             + text.el("p", "latest-desc", item["desc"]) + "</div>")
-    shape = " latest-item--portrait" if item["h"] > item["w"] else ""  # a vertical film sits beside its text
-    return f'<article class="latest-item{shape}{" reveal" if reveal else ""}">{media}{body}</article>'
+    return f'<article class="latest-item{" reveal" if reveal else ""}">{media}{body}</article>'
 
 
 def latest_node(ctx: dict, item: dict, lang: str) -> dict:
@@ -260,8 +260,7 @@ def home_latest_block(ctx: dict) -> str:
             more = ('<a class="latest-more" href="/work/#latest" data-href-ar="/ar/work/#latest">'
                     + text.el("span", "", {"en": sc.WORK["en"]["more_latest"], "ar": sc.WORK["ar"]["more_latest"]})
                     + ' <span class="arr" aria-hidden="true">→</span></a>')
-        grid = "latest-list latest-list--grid" if len(shown) > 1 else "latest-list"
-        lines.append(f'<div class="container home-latest" id="latest"><div class="{grid}">{cards}</div>{more}</div>')
+        lines.append(f'<div class="container home-latest" id="latest"><div class="latest-list">{cards}</div>{more}</div>')
     lines.append("<!-- /build:home-latest -->")
     return "\n".join(lines)
 

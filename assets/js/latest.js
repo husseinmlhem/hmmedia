@@ -1,23 +1,39 @@
 /* Latest work cards (home page and /work/), built by tools/build.py from tools/latest_work.json. */
 (() => {
-  // A video card: a click swaps the thumbnail for the YouTube player, with sound.
-  // Without JavaScript the card is a plain link to the video on YouTube.
+  // A video card: a click opens the YouTube player, with sound, over the page at the film's own shape.
+  // Without JavaScript (or <dialog>) the card is a plain link to the video on YouTube.
   document.querySelectorAll('.latest-media[data-video]').forEach((link) => {
     link.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !window.HTMLDialogElement) return;
       e.preventDefault();
-      const id = link.dataset.video;
-      const box = document.createElement('div');
-      box.className = 'latest-media';
-      box.style.cssText = link.style.cssText;
+      const [w, h] = link.dataset.ratio.split('/');
+      const label = link.getAttribute('aria-label') || '';
+      const dialog = document.createElement('dialog');
+      dialog.className = 'latest-player';
+      dialog.style.setProperty('--ratio', w / h);
+      dialog.setAttribute('aria-label', label);
       const frame = document.createElement('iframe');
-      frame.title = link.getAttribute('aria-label') || '';
+      frame.title = label;
       frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
       frame.allowFullscreen = true;
-      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
-      box.appendChild(frame);
-      link.replaceWith(box);
-      frame.focus();
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&playsinline=1&rel=0`;
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'latest-close';
+      close.setAttribute('aria-label', document.documentElement.lang === 'ar' ? 'إغلاق' : 'Close');
+      close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      dialog.append(close, frame);
+      document.body.appendChild(dialog);
+      const overflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      close.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); }); // the dark area around the film
+      dialog.addEventListener('close', () => { // also Esc and the phone's back gesture; removing the player stops the sound
+        dialog.remove();
+        document.documentElement.style.overflow = overflow;
+        link.focus();
+      });
+      dialog.showModal();
     });
   });
 
