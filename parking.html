@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Abu Dhabi parking</title>
+<style>
+:root { color-scheme: dark; --bg: #101214; --ink: #F5F7F8; --soft: #A4ADB6; --box: #20252A; --accent: #C8F04B; --on: #101214; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; padding: 32px 20px; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, sans-serif; display: flex; flex-direction: column; }
+main { width: 100%; max-width: 420px; margin: auto; }
+h1 { font-size: 36px; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 4px; }
+p { margin: 0 0 20px; color: var(--soft); }
+label { display: block; margin-bottom: 14px; }
+input { width: 100%; margin-top: 4px; padding: 14px; border: 1px solid #434B54; border-radius: 12px; background: var(--box); color: var(--ink); font: inherit; direction: ltr; text-align: left; }
+code { display: block; direction: ltr; text-align: center; padding: 18px; margin-bottom: 16px; border-radius: 16px; background: var(--box); font: 700 22px system-ui, sans-serif; }
+.go { display: block; width: 100%; padding: 16px; border: 0; border-radius: 14px; background: var(--accent); color: var(--on); font: 700 18px system-ui, sans-serif; text-align: center; text-decoration: none; }
+.edit { display: block; margin: 16px auto 0; padding: 10px; border: 0; background: none; color: var(--soft); font: inherit; text-decoration: underline; }
+footer { text-align: center; font-size: 12px; color: var(--soft); }
+footer b { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <form id="setup" hidden>
+    <h1>Your plate</h1>
+    <p>Asked once. It stays saved on this phone.</p>
+    <label>Emirate and plate code<input id="code" placeholder="AUH5" required pattern="[A-Za-z]{3}[A-Za-z0-9]{0,3}" autocapitalize="characters" autocomplete="off"></label>
+    <label>Plate number<input id="number" placeholder="12345" required pattern="[0-9]{1,6}" inputmode="numeric" autocomplete="off"></label>
+    <button class="go">Save</button>
+  </form>
+  <section id="ready" hidden>
+    <h1 id="stay"></h1>
+    <p>Text to 3009. Nothing is booked until you press Send.</p>
+    <code id="text"></code>
+    <a class="go" id="send">Open message</a>
+    <button class="edit" id="edit" type="button">Change plate</button>
+  </section>
+</main>
+<footer>Developed by <b>Hussein Mlhem</b></footer>
+<script>
+const $ = id => document.getElementById(id), KEY = "parking-plate";
+let plate = null;
+try { plate = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+const names = { S: "Standard", P: "Premium" };
+function order() {
+  const m = /^#([SP])-(\d{1,2})(?:-([A-Z0-9]{3,6})-(\d{1,6}))?$/.exec(location.hash);
+  if (!m) return { zone: "S", hours: 1 };
+  return { zone: m[1], hours: Math.min(Math.max(+m[2], 1), m[1] === "P" ? 4 : 24) };
+}
+function show(auto) {
+  const sent = /-([A-Z0-9]{3,6})-(\d{1,6})$/.exec(location.hash);
+  if (sent) plate = { code: sent[1], number: sent[2] }; // the plate set in the widget wins
+  $("edit").hidden = !!sent;
+  $("setup").hidden = !!plate; $("ready").hidden = !plate;
+  if (!plate) return;
+  const { zone, hours } = order(), text = `${plate.code} ${plate.number} ${zone} ${hours}`;
+  $("stay").textContent = `${names[zone]} · ${hours === 24 ? "Full day" : hours + (hours === 1 ? " hour" : " hours")}`;
+  $("text").textContent = text;
+  $("send").href = "sms:3009?body=" + encodeURIComponent(text);
+  if (auto) location.href = $("send").href;
+}
+$("setup").onsubmit = e => {
+  e.preventDefault();
+  plate = { code: $("code").value.trim().toUpperCase(), number: $("number").value.trim() };
+  try { localStorage.setItem(KEY, JSON.stringify(plate)); } catch (e) {}
+  show(false);
+};
+$("edit").onclick = () => { $("code").value = plate.code; $("number").value = plate.number; plate = null; show(false); };
+addEventListener("hashchange", () => show(true));
+show(true);
+</script>
+</body>
+</html>
